@@ -1,0 +1,7 @@
+variant,cutoff,validation_misses,validation_false,selected,test_misses,test_false,recall
+original,0.132619883749077,150,1074,False,3,5,0.88
+sensor_only,0.17030794363353768,209,1074,False,4,4,0.84
+relative,0.10392622039920706,91,1074,False,1,4,0.96
+history,0.014649465316833716,2,1074,True,0,3,1.0
+trend,0.022335674082352684,6,1074,False,0,3,1.0
+smoothed,0.08771989993208294,57,1074,False,2,7,0.92

@@ -1,0 +1,4 @@
+model,hits,missed,false_alerts,correct_negatives,recall,precision
+Cycle_only,1,24,4,71,0.04,0.2
+Cycle__sensors,9,16,2,73,0.36,0.8181818181818182
+Tree_depth_6,16,9,1,74,0.64,0.9411764705882353
