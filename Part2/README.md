@@ -24,3 +24,32 @@ One Word document, target 1,500 words. Address question design (20%), program de
 2. Open [comparison](results/comparison.png). Explain why a lower fit error at depth 12 does not justify choosing it. Trace a point above the diagonal to predictions.csv.
 3. Open [diagnostics](results/diagnostics.png). The left plot reuses the five folds and changes the simulated observation cutoff 30 times. These draws share engines. They are not 30 independent datasets. Only current and earlier readings enter each average. A five-cycle window improves average validation MAE by just 0.34 cycles. Keep the original test benchmark unchanged.
 4. On the right, inspect the 25 engines with at most 30 cycles left. Twelve predictions exceed actual life by more than 10 cycles. Discuss the consequences for inspection timing and what independent fleet evidence would be needed. Both thresholds are illustrative.
+
+## Follow-up experiment on missed reviews
+
+Run `python run_all.py` or, after the benchmark, `python alerts.py`.
+See the [comparison chart](results/alerts.png), [metrics and cutoffs](results/alerts.csv)
+and [engine flags](results/alert_cases.csv) where 1 means review.
+
+The event stays fixed at actual life of 30 cycles or less. Tree6 reuses the original inputs.
+ExtraTrees estimates remaining cycles. Logistic regression scores the event directly.
+Both new models use cycle, 14 current sensor readings and their trailing averages over
+up to ten cycles within each engine. Changes include both features and algorithm.
+
+Fixed rules alert at predicted life at most 30 or logistic score at least 0.5.
+For each high-recall rule, choose the strictest cutoff reaching 95% recall on
+out-of-fold training predictions from five engine groups. Among those rules
+choose the fewest false alerts. This exploratory target prioritizes avoiding misses.
+Validation counts include every pre-failure cycle, so repeated rows are correlated
+and longer runs contribute more negatives. These are tuning results.
+
+On the 100 previously studied test endpoints, the selected logistic rule flagged
+27 engines (22 hits, 5 false alerts), missing engines 18, 37 and 41. The original
+rule flagged 17 (16 hits, 1 false alert). Relaxing the original tree threshold
+caught 23 but flagged 12 extra engines incorrectly. Compare review capacity and
+miss costs before choosing any policy. The logistic score does not estimate cycles.
+ExtraTrees lowered MAE from 21.97 to 20.83 but raised RMSE from 27.76 to 29.19.
+
+The same test set informed the earlier investigation. Evaluate on independent
+engines before claiming generalization. These retrospective counts do not measure
+advance warning time or repeated alarm burden and are not operational guidance.

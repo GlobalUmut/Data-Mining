@@ -3,5 +3,5 @@ from pathlib import Path
 import subprocess
 import sys
 
-for script in ("experiment.py", "refine.py", "evidence.py"):
+for script in ("experiment.py", "refine.py", "evidence.py", "alerts.py"):
     subprocess.run([sys.executable, str(Path(__file__).with_name(script))], check=True)
