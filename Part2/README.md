@@ -1,7 +1,7 @@
 # FD001 experiment notes
 
 From this folder with Python 3.12 in a virtual environment, run
-`python -m pip install -r requirements.txt` then `python experiment.py`.
+`python -m pip install -r requirements.txt` then `python run_all.py` to regenerate all results.
 Keep train_FD001.txt, test_FD001.txt and RUL_FD001.txt in ../archive/CMaps.
 The script replaces the derived files in results on each run.
 
@@ -12,13 +12,15 @@ The script replaces the derived files in results on each run.
 - Positive bias means predicted life exceeds actual life. The 10-cycle flag illustrates Part 1's example and has no operational approval. Check points above the diagonal against predictions.csv.
 - For the demo, explain why engine IDs define folds, why final lifetime never enters X, and how a late inspection differs from an early one.
 
+See the [rubric and evidence checklist](BRIEF.md) for the stakeholder scenario, input checks and individual sensor experiments. The new outputs require the full run above.
+
 ## Submission checklist
 One Word document, target 1,500 words. Address question design (20%), program design (40%), and insights (40%). Include evidence, limitations and ethical consequences. Include code in the appendix or follow the brief's separate code instructions.
 
 
 ## Demo sequence
 
-1. From Part2 run `python experiment.py` then `python refine.py`. The raw NASA C-MAPSS FD001 files are external inputs. Compare the linear rows in results/test.csv. The paired bootstrap resamples the 100 engine-level differences 10,000 times. The 95% interval measures test-sample uncertainty for fixed models, excluding retraining uncertainty.
+1. From Part2 run `python run_all.py`. The raw NASA C-MAPSS FD001 files are external inputs. Compare the linear rows in results/test.csv. The paired bootstrap resamples the 100 engine-level differences 10,000 times. The 95% interval measures test-sample uncertainty for fixed models, excluding retraining uncertainty.
 2. Open [comparison](results/comparison.png). Explain why a lower fit error at depth 12 does not justify choosing it. Trace a point above the diagonal to predictions.csv.
 3. Open [diagnostics](results/diagnostics.png). The left plot reuses the five folds and changes the simulated observation cutoff 30 times. These draws share engines. They are not 30 independent datasets. Only current and earlier readings enter each average. A five-cycle window improves average validation MAE by just 0.34 cycles. Keep the original test benchmark unchanged.
 4. On the right, inspect the 25 engines with at most 30 cycles left. Twelve predictions exceed actual life by more than 10 cycles. Discuss the consequences for inspection timing and what independent fleet evidence would be needed. Both thresholds are illustrative.
