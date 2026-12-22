@@ -53,3 +53,35 @@ ExtraTrees lowered MAE from 21.97 to 20.83 but raised RMSE from 27.76 to 29.19.
 The same test set informed the earlier investigation. Evaluate on independent
 engines before claiming generalization. These retrospective counts do not measure
 advance warning time or repeated alarm burden and are not operational guidance.
+
+## Investigating engines 18, 37 and 41
+
+Run `python investigate.py` after alerts.py or use run_all.py.
+[Score trajectories](results/misses.png) show the last 30 observations.
+[Logit contributions](results/miss_diagnosis.csv) compare each original endpoint
+with the mean training input at the same true remaining life. Multiply each
+standardized feature difference by its fitted coefficient, combining each
+sensor's current and 10-cycle terms. These are model explanations, not
+physical causes. True remaining life is used for this diagnostic after scoring.
+
+All three scores fell below 0.13262. Sensors 9, 14 and 11 contributed the
+largest downward differences for each engine. Combined sensor contributions
+were -4.69, -5.27 and -7.37 log-odds respectively. Cycle contributed positively.
+A level that looks healthy across engines can hide change within one engine.
+
+[Comparison](results/history.csv) and [endpoint scores](results/case_scores.csv)
+use five engine folds and logistic regression. Let M be the trailing 10-cycle
+sensor mean. Sensor-only uses M. Relative adds M minus the first 20 readings'
+mean. Trend adds M minus the trailing 40 mean to M. History includes both
+differences and the trailing 5 mean minus M. Smoothed uses 5 and 20 means.
+Short windows use only available observations. New variants omit cycle and raw
+readings. The script checks isolated prefixes against direct calculations.
+
+Use each candidate's cutoff at the original 1,074 false-positive validation
+cycles and select by fewest missed positive cycles before test scoring.
+History missed 2 of 3,000 versus 150 originally. Repeated cycles are correlated.
+On 100 previously examined endpoints, history and trend each caught 25 of 25
+with 3 false positives. History flagged engines 58, 77 and 91 with 37, 34
+and 38 cycles left. Cutoffs vary by model. Scores are not calibrated risk
+estimates. A matched validation budget cannot guarantee a future false-alert
+limit. Validate on fresh engines before drawing deployment conclusions.
